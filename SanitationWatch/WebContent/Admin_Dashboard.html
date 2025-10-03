@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="ISO-8859-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff8f0;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: #5c3d2e;
+      color: #fff;
+      width: 70px;
+      transition: width 0.3s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 30px;
+      position: relative;
+    }
+
+    .sidebar:hover {
+      width: 240px;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .sidebar:hover h2 {
+      opacity: 1;
+    }
+
+    .nav-link {
+      width: 100%;
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      background: #764f3c;
+    }
+
+    .nav-link i {
+      font-size: 18px;
+      width: 24px;
+      text-align: center;
+    }
+
+    .nav-link span {
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .sidebar:hover .nav-link span {
+      opacity: 1;
+    }
+
+    .main-content {
+      flex: 1;
+      background: #fffefc;
+      padding: 30px;
+      overflow-y: auto;
+      width: 100%;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #welcomeMessage {
+      text-align: center;
+      background: linear-gradient(135deg, #fdf6f0, #fff);
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 1s ease;
+      max-width: 600px;
+      width: 90%;
+    }
+
+    #welcomeMessage h1 {
+      font-size: 32px;
+      color: #5c3d2e;
+      margin-bottom: 10px;
+    }
+
+    #welcomeMessage p {
+      font-size: 18px;
+      color: #764f3c;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="#" class="nav-link" onclick="loadPage('Add_Municipality.html')">
+      <i class="fas fa-plus"></i>
+      <span>Add Municipality</span>
+    </a>
+    <a href="#" class="nav-link" onclick="loadPage('View_municipality.jsp')">
+      <i class="fas fa-building"></i>
+      <span>View Municipality</span>
+    </a>
+    <a href="#" class="nav-link" onclick="loadPage('View_Users.jsp')">
+      <i class="fas fa-users"></i>
+      <span>View Users</span>
+    </a>
+    <a href="#" class="nav-link" onclick="loadPage('View_Feedback.jsp')">
+      <i class="fas fa-comment-dots"></i>
+      <span>View Feedback</span>
+    </a>
+    <a href="#" class="nav-link" onclick="loadPage('View_Complaints_Admin.jsp')">
+      <i class="fas fa-comment-dots"></i>
+      <span>View Complaints</span>
+    </a>
+    <a class="nav-link" onclick="loadPage('Log_Out.html')">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Log Out</span>
+    </a>
+  </div>
+
+  <div class="main-content">
+    <div id="welcomeMessage">
+      <h1>Welcome to Admin Dashboard</h1>
+      <p>Manage your municipalities, users, and feedback all in one place.</p>
+    </div>
+    <iframe id="pageFrame" src=""></iframe>
+  </div>
+
+  <script>
+    function loadPage(url) {
+      document.getElementById('welcomeMessage').style.display = 'none';
+      const iframe = document.getElementById('pageFrame');
+      iframe.style.display = 'block';
+      iframe.src = url;
+    }
+  </script>
+
+</body>
+</html>

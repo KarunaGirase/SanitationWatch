@@ -1,0 +1,389 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: url('https://static.vecteezy.com/system/resources/previews/003/334/473/non_2x/public-toilet-and-bathroom-interior-with-wash-basin-and-toilet-room-free-photo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    animation: backgroundZoom 30s infinite alternate;
+}
+
+/* Background zoom animation */
+@keyframes backgroundZoom {
+    0% { background-size: 100%; }
+    100% { background-size: 110%; }
+}
+
+/* Header Navigation */
+header {
+    background-color: rgba(0, 0, 50, 0.8);
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100; /* Ensure header is always on top */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    flex-wrap: wrap;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #FFD700;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding-top: 160px; /* Space for fixed header */
+    padding-bottom: 80px; /* Ensure sufficient space for the footer at the bottom of the hero */
+    animation: fadeIn 2s ease-in;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Align items from the start to control vertical spacing */
+    align-items: center;
+    min-height: 100vh; /* Make sure hero takes full viewport height */
+    position: relative; /* Crucial for positioning carousel wrapper and its buttons */
+    overflow: hidden; /* Prevent content from flowing outside during transitions */
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px #000;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 60px; /* Increased margin for better spacing from carousel */
+    color: #f0f0f0;
+}
+
+/* Carousel Styles */
+.carousel-wrapper {
+    position: relative; /* Key: Buttons are positioned relative to this wrapper */
+    width: 90%; /* Occupy most of the hero's width */
+    max-width: 1100px; /* Increased max-width to allow even wider cards */
+    margin: 0 auto; /* Center the wrapper horizontally */
+    display: flex;
+    justify-content: center; /* Centers the carousel-container within the wrapper */
+    align-items: center;
+    min-height: 380px; /* Adjusted min-height for the new card dimensions */
+}
+
+/* The visible window for one card */
+.carousel-container {
+    --card-width: 650px; /* Significantly increased card width for even wider look */
+    --card-margin: 20px; /* Define card horizontal margin as a CSS variable */
+
+    width: var(--card-width); /* EXACTLY the desired width of ONE card for visibility */
+    height: 320px; /* Keeping height the same for horizontal emphasis */
+    overflow: hidden; /* Hides parts of other slides */
+    position: relative; /* Important for absolute positioning of slides */
+    border-radius: 20px; /* Consistent with card edges */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5); /* Subtle inner shadow */
+}
+
+.carousel-slides {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    align-items: center; /* Vertically centers the cards within slides container */
+    transition: transform 0.6s ease-in-out;
+    white-space: nowrap; /* Prevents cards from wrapping */
+}
+
+.carousel-slide-item {
+    flex-shrink: 0; /* Prevents cards from shrinking */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically center content inside the card */
+    align-items: center; /* Horizontally center content inside the card */
+    height: 100%; /* Card takes full height of carousel-slides */
+    padding: 30px; /* Ample internal padding */
+    margin: 0 var(--card-margin); /* Horizontal margin between cards */
+
+    /* Card Specific Styles */
+    width: var(--card-width); /* Use the defined card width */
+    background-color: rgba(255, 255, 255, 0.2); /* Semi-transparent background */
+    border-radius: 25px; /* More rounded corners for a distinct card look */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Stronger shadow for depth */
+    border: 2px solid rgba(255, 255, 255, 0.3); /* Visible border for card definition */
+    transition: all 0.4s ease-in-out;
+    opacity: 0.5; /* Inactive cards are more faded */
+    transform: scale(0.9); /* Inactive cards are smaller */
+    box-sizing: border-box; /* Include padding and border in the width calculation */
+}
+
+.carousel-slide-item.active {
+    opacity: 1; /* Active card is fully visible */
+    transform: scale(1); /* Active card is normal size */
+    background-color: rgba(255, 255, 255, 0.35); /* Slightly more opaque when active */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7); /* Even more prominent shadow for active card */
+    border-color: rgba(255, 255, 255, 0.6); /* Brighter border for active card */
+}
+
+.slide-content {
+    text-align: center; /* Ensure text is centered within its container */
+    color: white;
+    margin-bottom: 25px; /* Adjusted space between text and button for shorter card */
+    max-width: 100%; /* Ensure content doesn't exceed card width */
+}
+
+.slide-content h3 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 4px #000;
+    white-space: normal;
+}
+
+.slide-content p {
+    font-size: 14px; /* Adjusted: Slightly smaller to prevent clipping with 2 lines */
+    line-height: 1.3;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Crucial: Limits text to 2 lines */
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    margin-bottom: 15px;
+}
+
+.carousel-slide { /* This is the actual button (anchor tag) */
+    text-decoration: none;
+    padding: 10px 30px; /* Adjusted: Slightly reduced button padding */
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    display: inline-block; /* Essential to allow text-align: center from parent to center it */
+    pointer-events: none; /* Not clickable until active */
+    white-space: nowrap; /* Prevent button text from wrapping */
+    font-size: 16px; /* Adjusted: Slightly smaller button font size to prevent clipping */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Specific styling for active carousel-slide (button) inside active item */
+.carousel-slide-item.active .carousel-slide {
+    pointer-events: auto; /* Make button clickable when its card is active */
+    transform: scale(1.08); /* Button scales up slightly more */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); /* Glow effect on active button */
+}
+
+/* Unified Button Styles (same for Admin, User, and Municipality) */
+.btn-admin,
+.btn-user,
+.btn-municipality {
+    background-color: rgba(0, 123, 255, 0.5); /* Consistent blue tint */
+    border: 2px solid #1B5886;
+    color: white;
+}
+
+.btn-admin:hover,
+.btn-user:hover,
+.btn-municipality:hover {
+    background-color: #2476b3;
+    color: white;
+    transform: scale(1.1);
+}
+
+.carousel-button {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    padding: 18px 22px;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+    border-radius: 50%;
+    z-index: 11;
+    transition: background-color 0.3s ease, opacity 0.3s ease; /* Keep opacity transition for hover effect */
+    opacity: 1; /* Changed: Make buttons always visible */
+    pointer-events: auto; /* Changed: Make buttons always clickable */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Keep the hover effect, but it will now smoothly change from 1 to 0.9 or something */
+.carousel-wrapper:hover .carousel-button {
+    opacity: 1; /* Now this means it stays at 1 */
+    pointer-events: auto;
+}
+
+/* If you want the buttons to be slightly faded when not hovered, but still clickable: */
+.carousel-button {
+    /* ... other properties ... */
+    opacity: 0.8; /* Make them slightly faded but always visible */
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+.carousel-wrapper:hover .carousel-button {
+    opacity: 1; /* Fully opaque on hover */
+}
+
+
+.carousel-button:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+}
+
+.carousel-button.prev {
+    left: -80px;
+}
+
+.carousel-button.next {
+    right: -80px;
+}
+
+/* Footer */
+footer {
+    background-color: rgba(0, 0, 50, 0.85);
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    font-size: 14px;
+    color: #ccc;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+/* Animation for entrance */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .carousel-wrapper {
+        min-height: 350px;
+        max-width: 700px;
+    }
+
+    .carousel-container {
+        --card-width: 500px;
+        width: var(--card-width);
+        height: 280px;
+    }
+
+    .carousel-slide-item {
+        width: var(--card-width);
+        padding: 25px;
+        margin: 0 15px;
+    }
+
+    .slide-content h3 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .slide-content p {
+        font-size: 13px; /* Adjusted for tablets */
+        -webkit-line-clamp: 2;
+    }
+
+    .carousel-slide {
+        padding: 8px 25px;
+        font-size: 15px;
+    }
+
+    .carousel-button {
+        padding: 15px 18px;
+        font-size: 26px;
+        left: -50px;
+        right: -50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+    .carousel-wrapper {
+        min-height: 300px;
+    }
+    .carousel-container {
+        --card-width: 320px;
+        width: var(--card-width);
+        height: 250px;
+    }
+    .carousel-slide-item {
+        width: var(--card-width);
+        padding: 20px;
+        margin: 0 10px;
+    }
+    .slide-content h3 {
+        font-size: 26px;
+    }
+    .slide-content p {
+        font-size: 11px; /* Adjusted for phones */
+        -webkit-line-clamp: 2;
+    }
+    .carousel-slide {
+        padding: 6px 18px;
+        font-size: 13px;
+    }
+    .carousel-button {
+        padding: 12px 15px;
+        font-size: 22px;
+        left: -30px;
+        right: -30px;
+    }
+}

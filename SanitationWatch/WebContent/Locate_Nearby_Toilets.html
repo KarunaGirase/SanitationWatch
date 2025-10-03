@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="ISO-8859-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locate Nearby Toilets - Municipality</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fffaf3;
+      padding: 50px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #f8e8dc;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      color: #5c3d2e;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 5px;
+      background-color: #fff;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      background-color: #a55c52;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #8d483f;
+    }
+
+    .geo-button {
+      margin-top: 15px;
+      background-color: #5a8f64;
+    }
+
+    .geo-button:hover {
+      background-color: #3c6e49;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Locate Nearby Toilets</h1>
+    <form action="Locate_Nearby_Toilets" method="post" onsubmit="return validateCoordinates();">
+      <label for="latitude">Enter Latitude</label>
+      <input type="number" step="any" id="latitude" name="latitude" placeholder="e.g., 28.645066" required>
+
+      <label for="longitude">Enter Longitude</label>
+      <input type="number" step="any" id="longitude" name="longitude" placeholder="e.g., 77.175284" required>
+
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- <button class="geo-button" type="button" onclick="getLocation()">Use My Current Location</button> -->
+  </div>
+
+  <script>
+  
+    function getLocation() {
+      const geoBtn = document.querySelector('.geo-button');
+      geoBtn.disabled = true;
+      geoBtn.textContent = 'Fetching location...';
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function(position) {
+            document.getElementById('latitude').value = position.coords.latitude.toFixed(6);
+            document.getElementById('longitude').value = position.coords.longitude.toFixed(6);
+            geoBtn.disabled = false;
+            geoBtn.textContent = 'Use My Current Location';
+          },
+          function(error) {
+            alert("Unable to access location. Please allow permission.");
+            geoBtn.disabled = false;
+            geoBtn.textContent = 'Use My Current Location';
+          }
+        );
+      } else {
+        alert("Geolocation is not supported by this browser.");
+        geoBtn.disabled = false;
+        geoBtn.textContent = 'Use My Current Location';
+      }
+    }
+	
+    function validateCoordinates() {
+      const lat = parseFloat(document.getElementById("latitude").value);
+      const lon = parseFloat(document.getElementById("longitude").value);
+
+      if (isNaN(lat) || lat < -90 || lat > 90) {
+        alert("Please enter a valid latitude (-90 to 90).");
+        return false;
+      }
+      if (isNaN(lon) || lon < -180 || lon > 180) {
+        alert("Please enter a valid longitude (-180 to 180).");
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to SanitationWatch: Public Toilet Locator & Feedback</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero p {
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            font-size: 1.3rem;
+        }
+
+        header .nav-links {
+            display: none; /* Hides the login links */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SanitationWatch</div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to SanitationWatch</h1>
+        <p>Public Toilet Locator & Feedback System</p>
+        <div class="carousel-wrapper">
+            <button class="carousel-button prev">&#10094;</button>
+            <div class="carousel-container">
+                <div class="carousel-slides">
+                    <div class="carousel-slide-item">
+                        <div class="slide-content">
+                            <h3>Admin Panel</h3>
+                            <p>Manage users and toilets.</p>
+                            <a href="Admin_Login.html" class="btn btn-admin carousel-slide">Admin Login</a>
+                        </div>
+                    </div>
+                    <div class="carousel-slide-item">
+                        <div class="slide-content">
+                            <h3>User Portal</h3>
+                            <p>Locate toilets, leave feedback.</p>
+                            <a href="User_Login.html" class="btn btn-user carousel-slide active">User Login</a>
+                        </div>
+                    </div>
+                    <div class="carousel-slide-item">
+                        <div class="slide-content">
+                            <h3>Municipality Dashboard</h3>
+                            <p>Oversee facilities, address issues.</p>
+                            <a href="Municipality_Login.html" class="btn btn-municipality carousel-slide">Municipality Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-button next">&#10095;</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 SanitationWatch | All rights reserved.</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const slidesContainer = document.querySelector('.carousel-slides');
+        const slideItems = document.querySelectorAll('.carousel-slide-item');
+        const prevButton = document.querySelector('.carousel-button.prev');
+        const nextButton = document.querySelector('.carousel-button.next');
+
+        let currentSlideIndex = 1;
+        let autoSlideInterval;
+
+        function updateCarousel() {
+            slideItems.forEach((item, i) => {
+                item.classList.remove('active');
+                if (i === currentSlideIndex) {
+                    item.classList.add('active');
+                }
+            });
+
+            const carouselContainer = slidesContainer.parentElement;
+            const containerWidth = carouselContainer.clientWidth;
+
+            let totalWidthBeforeActive = 0;
+            for (let i = 0; i < currentSlideIndex; i++) {
+                totalWidthBeforeActive += slideItems[i].offsetWidth;
+            }
+
+            const activeItemWidth = slideItems[currentSlideIndex].offsetWidth;
+
+            const targetX = (containerWidth / 2) - (activeItemWidth / 2) - totalWidthBeforeActive;
+
+            slidesContainer.style.transform = `translateX(${targetX}px)`;
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % slideItems.length;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + slideItems.length) % slideItems.length;
+            updateCarousel();
+        }
+
+        function startAutoSlide() {
+            stopAutoSlide();
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        nextButton.addEventListener('click', () => {
+            stopAutoSlide();
+            nextSlide();
+            startAutoSlide();
+        });
+
+        prevButton.addEventListener('click', () => {
+            stopAutoSlide();
+            prevSlide();
+            startAutoSlide();
+        });
+
+        setTimeout(() => {
+            updateCarousel();
+            startAutoSlide();
+        }, 50);
+
+        window.addEventListener('resize', updateCarousel);
+    });
+    </script>
+</body>
+</html>
