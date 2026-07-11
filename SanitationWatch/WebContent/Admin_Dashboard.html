@@ -1,190 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="ISO-8859-1">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  body {
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+  }
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: #fff8f0;
-      display: flex;
-      height: 100vh;
-      overflow: hidden;
-    }
+  /* Sidebar */
+  .sidebar {
+    width: 60px;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 0.5rem;
+    border-right: 2px solid #00fff0;
+    transition: width 0.3s ease;
+    overflow: hidden;
+  }
 
-    .sidebar {
-      background: #5c3d2e;
-      color: #fff;
-      width: 70px;
-      transition: width 0.3s ease;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 30px;
-      position: relative;
-    }
+  .sidebar:hover {
+    width: 220px;
+  }
 
-    .sidebar:hover {
-      width: 240px;
-    }
+  .sidebar h2 {
+    color: #00fff0;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
 
-    .sidebar h2 {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 30px;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      white-space: nowrap;
-    }
+  .sidebar:hover h2 { opacity:1; }
 
-    .sidebar:hover h2 {
-      opacity: 1;
-    }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
 
-    .nav-link {
-      width: 100%;
-      padding: 15px 20px;
-      color: #fff;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: background 0.2s ease;
-      cursor: pointer;
-    }
+  .nav-link i { font-size: 1.3rem; min-width: 24px; text-align:center; }
+  .nav-link span { opacity: 0; transition: opacity 0.3s ease; }
+  .sidebar:hover .nav-link span { opacity: 1; }
 
-    .nav-link:hover {
-      background: #764f3c;
-    }
+  .nav-link:hover { color: #00fff0; transform: scale(1.05); }
 
-    .nav-link i {
-      font-size: 18px;
-      width: 24px;
-      text-align: center;
-    }
+  /* Main content */
+  .main {
+    flex: 1;
+    position: relative;
+    overflow-y: auto;
+    width: 100%;
+  }
 
-    .nav-link span {
-      white-space: nowrap;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
+  #welcomeMessage {
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    padding: 50px;
+    margin: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #00fff0;
+    animation: fadeInUp 1s ease;
+  }
 
-    .sidebar:hover .nav-link span {
-      opacity: 1;
-    }
+  #welcomeMessage h1 { color:#00fff0; font-size:32px; margin-bottom:10px; text-shadow:0 0 8px #00fff0;}
+  #welcomeMessage p { color:#fff; font-size:18px; }
 
-    .main-content {
-      flex: 1;
-      background: #fffefc;
-      padding: 30px;
-      overflow-y: auto;
-      width: 100%;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+  }
 
-    #welcomeMessage {
-      text-align: center;
-      background: linear-gradient(135deg, #fdf6f0, #fff);
-      border-radius: 20px;
-      padding: 50px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-      animation: fadeInUp 1s ease;
-      max-width: 600px;
-      width: 90%;
-    }
-
-    #welcomeMessage h1 {
-      font-size: 32px;
-      color: #5c3d2e;
-      margin-bottom: 10px;
-    }
-
-    #welcomeMessage p {
-      font-size: 18px;
-      color: #764f3c;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      display: none;
-    }
-  </style>
+  @keyframes fadeInUp {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+  }
+</style>
 </head>
 <body>
 
-  <div class="sidebar">
-    <h2>Admin Panel</h2>
-    <a href="#" class="nav-link" onclick="loadPage('Add_Municipality.html')">
-      <i class="fas fa-plus"></i>
-      <span>Add Municipality</span>
-    </a>
-    <a href="#" class="nav-link" onclick="loadPage('View_municipality.jsp')">
-      <i class="fas fa-building"></i>
-      <span>View Municipality</span>
-    </a>
-    <a href="#" class="nav-link" onclick="loadPage('View_Users.jsp')">
-      <i class="fas fa-users"></i>
-      <span>View Users</span>
-    </a>
-    <a href="#" class="nav-link" onclick="loadPage('View_Feedback.jsp')">
-      <i class="fas fa-comment-dots"></i>
-      <span>View Feedback</span>
-    </a>
-    <a href="#" class="nav-link" onclick="loadPage('View_Complaints_Admin.jsp')">
-      <i class="fas fa-comment-dots"></i>
-      <span>View Complaints</span>
-    </a>
-    <a class="nav-link" onclick="loadPage('Log_Out.html')">
-      <i class="fas fa-sign-out-alt"></i>
-      <span>Log Out</span>
-    </a>
-  </div>
+<div class="sidebar">
+  <h2>Seller Panel</h2>
+  <a class="nav-link" onclick="loadPage('BooksForSell.html')"><i class="fas fa-book"></i><span>Add Book</span></a>
+  <a class="nav-link" onclick="loadPage('MyBooks.jsp')"><i class="fas fa-tasks"></i><span>Manage Books</span></a>
+  <a class="nav-link" onclick="loadPage('SalesReport.jsp')"><i class="fas fa-chart-bar"></i><span>Sales Report</span></a>
+  <a class="nav-link" onclick="loadPage('ViewMessages.jsp')"><i class="fas fa-envelope"></i><span>Messages</span></a>
+  <a class="nav-link" onclick="loadPage('Reviews.jsp')"><i class="fas fa-star"></i><span>Reviews</span></a>
+  <a class="nav-link" onclick="loadPage('ChangePassword.html')"><i class="fas fa-key"></i><span>Change Password</span></a>
+  <a class="nav-link" onclick="loadPage('LogOut.html')"><i class="fas fa-sign-out-alt"></i><span>Log Out</span></a>
+</div>
 
-  <div class="main-content">
-    <div id="welcomeMessage">
-      <h1>Welcome to Admin Dashboard</h1>
-      <p>Manage your municipalities, users, and feedback all in one place.</p>
-    </div>
-    <iframe id="pageFrame" src=""></iframe>
+<div class="main">
+  <div id="welcomeMessage">
+    <h1>Welcome to Seller Dashboard</h1>
+    <p>Manage your books, sales, messages, and reviews all in one place.</p>
   </div>
+  <iframe id="pageFrame"></iframe>
+</div>
 
-  <script>
-    function loadPage(url) {
-      document.getElementById('welcomeMessage').style.display = 'none';
-      const iframe = document.getElementById('pageFrame');
-      iframe.style.display = 'block';
-      iframe.src = url;
-    }
-  </script>
+<script>
+  function loadPage(url){
+    document.getElementById('welcomeMessage').style.display = 'none';
+    const iframe = document.getElementById('pageFrame');
+    iframe.style.display = 'block';
+    iframe.src = url;
+  }
+</script>
 
 </body>
 </html>
